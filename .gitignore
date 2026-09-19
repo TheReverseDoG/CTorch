@@ -1,0 +1,22 @@
+# 编译产物
+*.exe
+*.o
+*.obj
+*.out
+*.a
+*.so
+*.dll
+
+# 调试信息与中间目录
+*.dSYM/
+build/
+Debug/
+Release/
+
+# 编辑器 / 系统临时文件
+*.tmp
+*~
+.vs/
+.idea/
+Thumbs.db
+desktop.ini
