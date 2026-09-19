@@ -17,16 +17,16 @@ int main()
     int i, j;
 
     //训练参数配置
-    int epochs = 300;               //总训练轮数
-    double learning_rate = 0.11;    //学习率
+    int epochs = 3000;              //总训练轮数
+    double learning_rate = 0.01;    //学习率
     double mu = 0.5;                //动量系数
     int train_size = 400;           //训练集大小
     int batch_size = 1;             //批大小
 
     //创建网络和优化器
-    Structure structure = structure_1;                          //定义一个网络结构
-    network* model = network_create(structure);                 //利用网络结构创建网络
-    optim* optimizer = SGD_momentum(model, batch_size, learning_rate, mu);   //创建一个优化器
+    Structure structure = structure_1;                                          //定义一个网络结构
+    network* model = network_create(structure);                                 //利用网络结构创建网络
+    optim* optimizer = SGD_momentum(model, batch_size, learning_rate, mu);      //创建一个优化器
 
     //数据读取与处理
     Tensor* dataset = data_read("data/housing.csv", 506, 14, 1);
@@ -36,7 +36,6 @@ int main()
     for(i = 0; i < epochs; i++)
     {
         double l = 0;
-        int c = epochs / 10;
 
         //对训练集中的每组数据进行一次正向传播，反向传播
         for(j = 0; j < train_size; j++)
@@ -63,23 +62,10 @@ int main()
         if(i % 20 == 0)
             printf("Epochs %d, current loss = %lf\n", i, l);
 
-        /*
-        //进度条
-        if((i + 1) % c == 0)
-        {
-            system("cls");
-            printf("Progress Bar: |");
-            for(j = 0; j < i/c; j ++)
-                printf("<-->");
-            for(j = i/c; j < 10; j ++)
-                printf("____");
-            printf("| %2d %% has been completed.\n", 10 * i / c);
-        }*/
     }
     
     printf("Training process completed! \n");
 
-    network_load("model/model.csv", model);
     //验证训练结果
     
     for(i = train_size; i < 506; i++)
