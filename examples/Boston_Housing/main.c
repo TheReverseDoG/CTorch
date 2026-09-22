@@ -18,8 +18,8 @@ int main()
 
     //训练参数配置
     int epochs = 3000;              //总训练轮数
-    double learning_rate = 0.01;    //学习率
-    double mu = 0.5;                //动量系数
+    double learning_rate = 0.1;     //学习率
+    double mu = 0.2;                //动量系数
     int train_size = 400;           //训练集大小
     int batch_size = 1;             //批大小
 

@@ -1,13 +1,15 @@
 #include <math.h>
 #include <stdlib.h>
+#include <time.h>
+#include "Tensor.h"
 
-//sigmoid函数
+static int initialized = 0;
+
 double sigma(double x)
 {
     return 1.0/(1 + exp(-x));
 }
 
-//均方误差，返回总损失对于每个x的偏导，同时释放传入的x, y数组内存空间
 double* MSE(double* x, double* y, int size)
 {
     int i;
@@ -19,4 +21,46 @@ double* MSE(double* x, double* y, int size)
     free(y);
 
     return ret;
+}
+
+void glorot(Tensor* t, int nin, int nout)
+{
+    //保证随机种子只初始化一次
+    if(!initialized)
+    {
+        srand(time(NULL));
+        initialized = 1;
+    }
+
+    double bound = sqrt(6.0 / (double)(nin + nout));
+
+    int i;
+    for(i = 0; i < t->l * t->m * t->n; i++)
+    {
+        double min = -bound;
+        double max = bound;
+        double temp = min + (max - min) * ((double)rand() / RAND_MAX);  
+        t->data[i] = temp;
+    }
+}
+
+void kaiming(Tensor* t, int nin)
+{
+    //保证随机种子只初始化一次
+    if(!initialized)
+    {
+        srand(time(NULL));
+        initialized = 1;
+    }
+
+    double bound = sqrt(6.0 / (double)(nin));
+
+    int i;
+    for(i = 0; i < t->l * t->m * t->n; i++)
+    {
+        double min = -bound;
+        double max = bound;
+        double temp = min + (max - min) * ((double)rand() / RAND_MAX);  
+        t->data[i] = temp;
+    }
 }

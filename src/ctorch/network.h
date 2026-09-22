@@ -8,11 +8,13 @@ typedef struct module
 {
     Tensor* unit;                           //储存该层前向传播神经单元的值，由该层的前向传播求得
     Tensor* delta;                          //与unit形状相同，储存反向传播时 损失 对该层所有单元的偏导，由后一层的backward求得
-    Tensor* parameter;                      //储存该层所有的参数，在update的时候更新
+    Tensor* parameter;                      //储存该层所有的参数，在优化器step时更新
     Tensor* grad;                           //与parameter形状相同，储存反向传播时 损失 对该层所有参数的偏导，由本层的backward求得
 
     struct module* next;                    //记录下一个模块(下一层)的地址，用于前向传播访问
     struct module* last;                    //记录上一个模块(上一层)的地址，用于反向传播访问
+
+    int* info;                              //储存多余的信息
 
     void (*forward)(struct module*);        //函数指针，指向该层的前线传播函数
     void (*backward)(struct module*);       //函数指针，指向该层的反向传播函数

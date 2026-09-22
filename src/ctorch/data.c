@@ -28,7 +28,7 @@ void MIN_MAX(Tensor* dataset)
     int i, j;
     double epsilon = 0.001;
 
-    //按列处理
+    //按列处理，标签纸不归一化
     for(i = 0; i < dataset->n ; i++)
     {   
         //先找出最大最小值

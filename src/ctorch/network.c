@@ -18,6 +18,7 @@ network* network_create(Structure structure_build)
     model->head->delta = NULL;
     model->head->parameter = NULL;
     model->head->grad = NULL;
+    model->head->info = NULL;
 
     model->tail = model->head;
     
@@ -78,13 +79,36 @@ void network_free(network* model)
     {
         module* p = model->tail;
         model->tail = model->tail->last;
+        int flag = 0;
         
-        Tensor_free(p->grad);
-        Tensor_free(p->delta);
-        Tensor_free(p->parameter);
-        Tensor_free(p->unit);
+        //偏置层只释放梯度和参数
+        if(p->delta && p->last->delta)
+        {
+            if(p->delta == p->last->delta)
+            {
+                flag = 1;
+                Tensor_free(p->parameter);
+                Tensor_free(p->grad);
+            }
+        }
+        
+        if(!flag)
+        {
+            Tensor_free(p->grad);
+            Tensor_free(p->delta);
+            Tensor_free(p->parameter);
+            Tensor_free(p->unit);
+
+        }
+
+        if(p->info)
+        {
+            free(p->info);
+            p->info = NULL;
+        }
 
         free(p);
+        
     }
     free(model->tail);
 
