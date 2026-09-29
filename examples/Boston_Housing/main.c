@@ -27,6 +27,7 @@ int main()
     Structure structure = structure_1;                                          //定义一个网络结构
     network* model = network_create(structure);                                 //利用网络结构创建网络
     optim* optimizer = SGD_momentum(model, batch_size, learning_rate, mu);      //创建一个优化器
+    Loss_fn loss_function = MSE;
 
     //数据读取与处理
     Tensor* dataset = data_read("data/housing.csv", 506, 14, 1);
@@ -48,7 +49,7 @@ int main()
             //传入网络训练
             double* result = network_forward(model, X);     //正向传播获得结果，结果数组在误差函数中被回收
             l += (*result - *Y) * (*result - *Y);
-            double* loss = MSE(result, Y, 1);               //计算损失，损失数组在反向传播中被回收
+            double* loss = loss_function(result, Y, 1);               //计算损失，损失数组在反向传播中被回收
             network_backward(model, loss);                  //反向传播计算梯度
 
             if((j + 1) % batch_size == 0)                   

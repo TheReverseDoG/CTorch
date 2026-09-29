@@ -39,7 +39,8 @@ void structure(network* x){
 }*/    
 typedef void (*Structure)(network*);
 
-                                        
+//损失函数类型
+typedef double* (*Loss_fn)(double*, double*, int);                        
 
 void network_free(network* model);                                  //释放网络内存空间
 network* network_create(Structure structure);                       //创建一个网络，传入一个函数指针作为参数，其结构由其所指向的structure函数确定

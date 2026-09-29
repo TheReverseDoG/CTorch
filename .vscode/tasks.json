@@ -39,6 +39,8 @@
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
+                "-O2",
+                "-ffast-math",
                 "${workspaceFolder}\\examples\\MNIST\\main.c",
                 "${workspaceFolder}\\src\\ctorch\\Tensor.c",
                 "${workspaceFolder}\\src\\ctorch\\backward.c",
