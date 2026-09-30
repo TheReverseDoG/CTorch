@@ -18,8 +18,8 @@ int main()
 
     //训练参数配置
     int epochs = 3000;              //总训练轮数
-    double learning_rate = 0.1;     //学习率
-    double mu = 0.2;                //动量系数
+    DTYPE learning_rate = 0.1;     //学习率
+    DTYPE mu = 0.2;                //动量系数
     int train_size = 400;           //训练集大小
     int batch_size = 1;             //批大小
 
@@ -36,7 +36,7 @@ int main()
     //开始n轮训练
     for(i = 0; i < epochs; i++)
     {
-        double l = 0;
+        DTYPE l = 0;
 
         //对训练集中的每组数据进行一次正向传播，反向传播
         for(j = 0; j < train_size; j++)
@@ -44,12 +44,12 @@ int main()
             //从数据集中提取一组X与Y
             Tensor* X = Tensor_extract(dataset, j, j, 0, 13, 0, 0);     //每一次给x分配的内存空间在下一组数据进入input层时被网络的前向传播函数回收，最后一个x在整个网络回收时被回收
             Tensor* Y_t = Tensor_extract(dataset, j, j, 13, 14, 0, 0);    
-            double* Y = Tensor_to_array(Y_t);                               //标签值在损失函数中被回收
+            DTYPE* Y = Tensor_to_array(Y_t);                               //标签值在损失函数中被回收
 
             //传入网络训练
-            double* result = network_forward(model, X);     //正向传播获得结果，结果数组在误差函数中被回收
+            DTYPE* result = network_forward(model, X);     //正向传播获得结果，结果数组在误差函数中被回收
             l += (*result - *Y) * (*result - *Y);
-            double* loss = loss_function(result, Y, 1);               //计算损失，损失数组在反向传播中被回收
+            DTYPE* loss = loss_function(result, Y, 1);               //计算损失，损失数组在反向传播中被回收
             network_backward(model, loss);                  //反向传播计算梯度
 
             if((j + 1) % batch_size == 0)                   
@@ -75,7 +75,7 @@ int main()
         Tensor* X = Tensor_extract(dataset, i, i, 0, 13, 0, 0);    
         Tensor* Y = Tensor_extract(dataset, i, i, 13, 14, 0, 0);
 
-        double* y_predict = network_forward(model, X);
+        DTYPE* y_predict = network_forward(model, X);
         printf("Test data No.%-4d  |  predict: %lf  |  real: %lf\n", i - train_size, y_predict[0], value_of(Y, 0, 0, 0));
 
         free(y_predict);

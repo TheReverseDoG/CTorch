@@ -5,7 +5,6 @@
 #include "mathematic.h"
 #include <stdlib.h>
 
-
 void input(network* model, int m, int n, int l)
 {
     int i,j;

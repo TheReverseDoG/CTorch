@@ -1,6 +1,7 @@
 #ifndef OPTIMIZER_H
 #define OPTIMIZER_H
 
+#include "Tensor.h"
 #include "network.h"
 
 //优化器
@@ -8,8 +9,8 @@ typedef struct optimizer
 {
 
     network* model;
-    double learning_rate;
-    double mu;
+    DTYPE learning_rate;
+    DTYPE mu;
     int batch_size;
 
     Tensor** v;                                 //动量矩阵
@@ -24,9 +25,9 @@ void zero_grad(optim* o);                                           //所有优�
 void optim_free(optim* o);                                          //回收优化器
 
 void SGD_step(optim* o);                                            //SGD更新参数的step方法
-optim* SGD(network* model, int batch_size, double learning_rate);   //创建一个SGD优化器
+optim* SGD(network* model, int batch_size, DTYPE learning_rate);   //创建一个SGD优化器
 
 void SGD_momentum_step(optim* o);                                                       //带动量的SGD更新参数的step方法
-optim* SGD_momentum(network* model, int batch_size, double learning_rate, double mu);   //创建带动量的SGD优化器
+optim* SGD_momentum(network* model, int batch_size, DTYPE learning_rate, DTYPE mu);   //创建带动量的SGD优化器
 
 #endif

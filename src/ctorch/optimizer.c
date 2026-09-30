@@ -50,7 +50,7 @@ void SGD_step(optim* o)
 
 }
 
-optim* SGD(network* model, int batch_size, double learning_rate)
+optim* SGD(network* model, int batch_size, DTYPE learning_rate)
 {
     //分配内存空间
     optim* o = malloc(sizeof(optim));
@@ -81,7 +81,7 @@ void SGD_momentum_step(optim* o)
         {
             for(j = 0; j < p->grad->m * p->grad->n * p->grad->l; j++)
             {
-                double v_new = o->mu * o->v[i]->data[j] + (( o->learning_rate * p->grad->data[j] ) / o->batch_size);
+                DTYPE v_new = o->mu * o->v[i]->data[j] + (( o->learning_rate * p->grad->data[j] ) / o->batch_size);
                 p->parameter->data[j] -= v_new;
                 o->v[i]->data[j] = v_new;
             }
@@ -91,7 +91,7 @@ void SGD_momentum_step(optim* o)
     }
 }
 
-optim* SGD_momentum(network* model, int batch_size, double learning_rate, double mu)
+optim* SGD_momentum(network* model, int batch_size, DTYPE learning_rate, DTYPE mu)
 {
     //分配内存空间
     optim* o = malloc(sizeof(optim));

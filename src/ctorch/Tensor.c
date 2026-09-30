@@ -10,7 +10,7 @@ Tensor* Tensor_create(int m, int n, int l)
     ret->l = l;                                         //l层
     ret->m = m;                                         //m行
     ret->n = n;                                         //n列
-    ret->data = malloc(m * n * l * sizeof(double));
+    ret->data = malloc(m * n * l * sizeof(DTYPE));
     return ret;
 }
 
@@ -35,7 +35,7 @@ void Tensor_print(Tensor* t)
         printf("(");
         for(i = 0; i < t->l; i++)
         {
-            printf(" %lf", t->data[i]);
+            printf(" %f", t->data[i]);
             if(i < t->l - 1)
                 printf(",");
         }
@@ -61,7 +61,7 @@ void Tensor_print(Tensor* t)
     }
 }
 
-double value_of(Tensor* t, int i, int j, int k)
+DTYPE value_of(Tensor* t, int i, int j, int k)
 {
     //检查是否越界
     assert(k >= 0 && k < t->l);
@@ -71,7 +71,7 @@ double value_of(Tensor* t, int i, int j, int k)
     return t->data[index];
 }
 
-void give_value(Tensor* t, int i, int j, int k, double x)
+void give_value(Tensor* t, int i, int j, int k, DTYPE x)
 {
     //检查是否越界
     assert(k >= 0 && k < t->l);
@@ -81,7 +81,7 @@ void give_value(Tensor* t, int i, int j, int k, double x)
     t->data[index] = x;
 }
 
-Tensor* array_to_Tensor(double* a, int size)
+Tensor* array_to_Tensor(DTYPE* a, int size)
 {
     Tensor* ret = Tensor_create(1, 1, size);
     int i = 0;
@@ -91,11 +91,11 @@ Tensor* array_to_Tensor(double* a, int size)
     return ret;
 }
 
-double* Tensor_to_array(Tensor* t)
+DTYPE* Tensor_to_array(Tensor* t)
 {
     int i;
     int n = t->l;
-    double* ret = malloc(n * sizeof(double));
+    DTYPE* ret = malloc(n * sizeof(DTYPE));
 
     for(i = 0; i < n; i ++)
         ret[i] = value_of(t, 0, 0, i);

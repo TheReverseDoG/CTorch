@@ -5,15 +5,15 @@
 
 static int initialized = 0;
 
-double sigma(double x)
+DTYPE sigma(DTYPE x)
 {
     return 1.0/(1 + exp(-x));
 }
 
-double* MSE(double* x, double* y, int size)
+DTYPE* MSE(DTYPE* x, DTYPE* y, int size)
 {
     int i;
-    double* ret = malloc(size * sizeof(double));
+    DTYPE* ret = malloc(size * sizeof(DTYPE));
     for(i = 0; i < size; i++)
         ret[i] = 2 * (x[i] - y[i]) / size;
     
@@ -32,14 +32,14 @@ void glorot(Tensor* t, int nin, int nout)
         initialized = 1;
     }
 
-    double bound = sqrt(6.0 / (double)(nin + nout));
+    DTYPE bound = sqrt(6.0 / (DTYPE)(nin + nout));
 
     int i;
     for(i = 0; i < t->l * t->m * t->n; i++)
     {
-        double min = -bound;
-        double max = bound;
-        double temp = min + (max - min) * ((double)rand() / RAND_MAX);  
+        DTYPE min = -bound;
+        DTYPE max = bound;
+        DTYPE temp = min + (max - min) * ((DTYPE)rand() / RAND_MAX);  
         t->data[i] = temp;
     }
 }
@@ -53,14 +53,14 @@ void kaiming(Tensor* t, int nin)
         initialized = 1;
     }
 
-    double bound = sqrt(6.0 / (double)(nin));
+    DTYPE bound = sqrt(6.0 / (DTYPE)(nin));
 
     int i;
     for(i = 0; i < t->l * t->m * t->n; i++)
     {
-        double min = -bound;
-        double max = bound;
-        double temp = min + (max - min) * ((double)rand() / RAND_MAX);  
+        DTYPE min = -bound;
+        DTYPE max = bound;
+        DTYPE temp = min + (max - min) * ((DTYPE)rand() / RAND_MAX);  
         t->data[i] = temp;
     }
 }

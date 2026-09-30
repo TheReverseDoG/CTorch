@@ -13,7 +13,7 @@ void linear_backward(module* layer)
     {
         for(i = 0; i < m - 1; i++)
         {
-            double sum = 0;
+            DTYPE sum = 0;
             for(j = 0; j < n; j++)
             {
                 sum += value_of(layer->parameter, i + 1, j, 0) * value_of(layer->delta, 0, 0, j);
@@ -32,7 +32,7 @@ void linear_backward(module* layer)
             else
             {
                 //进行累加
-                double temp = value_of(layer->grad, i, j, 0) + value_of(layer->last->unit, 0, 0, i - 1) * value_of(layer->delta, 0, 0, j);
+                DTYPE temp = value_of(layer->grad, i, j, 0) + value_of(layer->last->unit, 0, 0, i - 1) * value_of(layer->delta, 0, 0, j);
                 give_value(layer->grad, i, j, 0, temp);
             }
         }
@@ -85,7 +85,7 @@ void convolution_backward(module* layer)
             {
                 for(j = 0; j < layer->unit->n; j++)
                 {
-                    double temp_value;
+                    DTYPE temp_value;
 
                     //根据卷积运算进行一次梯度回传
                     for(a = 0; a < kernal_size; a++)
@@ -189,7 +189,7 @@ void maxpool_backward(module* layer)
             {
                 for(j = 0; j < n; j ++)
                 {
-                    double max = value_of(layer->last->unit, x, y, k);
+                    DTYPE max = value_of(layer->last->unit, x, y, k);
                     int max_a = 0;
                     int max_b = 0;
 
@@ -214,7 +214,7 @@ void maxpool_backward(module* layer)
                         {
                             if(a == max_a && b == max_b)
                             {
-                                double temp = value_of(layer->last->delta, x + a, y + b, k) + value_of(layer->delta, i, j, k);
+                                DTYPE temp = value_of(layer->last->delta, x + a, y + b, k) + value_of(layer->delta, i, j, k);
                                 give_value(layer->last->delta, x + a, y + b, k, temp);
                             }
                         }
@@ -259,7 +259,7 @@ void avgpool_backward(module* layer)
                     {
                         for(b = 0; b < kernal_size; b++)
                         {
-                            double temp = value_of(layer->last->delta, x + a, y + b, k) + value_of(layer->delta, i, j, k) / (kernal_size * kernal_size);
+                            DTYPE temp = value_of(layer->last->delta, x + a, y + b, k) + value_of(layer->delta, i, j, k) / (kernal_size * kernal_size);
                             give_value(layer->last->delta, x + a, y + b, k, temp);
                         }
                     }

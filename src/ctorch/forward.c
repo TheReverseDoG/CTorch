@@ -11,7 +11,7 @@ void linear_forward(module* layer)
     for(i = 0; i < n; i++)
     {
         //每一个大循环为上一层的神经单元向量点乘本层参数矩阵的第i列
-        double sum = 0;
+        DTYPE sum = 0;
         for(j = 0; j < m; j++)
         {
             if(j == 0)
@@ -69,7 +69,7 @@ void convolution_forward(module* layer)
                 for(j = 0; j < layer->unit->n; j++)
                 {
                     //进行一次卷积运算
-                    double sum = 0;
+                    DTYPE sum = 0;
                     for(a = 0; a < kernal_size; a++)
                         for(b = 0; b < kernal_size; b++)
                             sum += value_of(temp, x + a, y + b, l) * value_of(layer->parameter, a, b, k * in_channels + l);    //第k个卷积核作用于第l个输入通道
@@ -129,7 +129,7 @@ void maxpool_forward(module* layer)
         {
             for(j = 0; j < n; j ++)
             {
-                double max = value_of(layer->last->unit, x, y, k);
+                DTYPE max = value_of(layer->last->unit, x, y, k);
 
                 for(a = 0; a < kernal_size; a++)
                     for(b = 0; b < kernal_size; b++)
@@ -165,7 +165,7 @@ void avgpool_forward(module* layer)
         {
             for(j = 0; j < n; j ++)
             {
-                double sum = 0;
+                DTYPE sum = 0;
 
                 for(a = 0; a < kernal_size; a++)
                     for(b = 0; b < kernal_size; b++)

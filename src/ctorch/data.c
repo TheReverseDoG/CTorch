@@ -13,8 +13,8 @@ Tensor* data_read(const char* file_name, int m, int n, int l)
         {
             for(k = 0; k < n; k++)
             {
-                double temp;
-                fscanf(f, "%lf", &temp);
+                DTYPE temp;
+                fscanf(f, "%f", &temp);
                 give_value(ret, j, k, i, temp);
             }
         }
@@ -26,13 +26,13 @@ Tensor* data_read(const char* file_name, int m, int n, int l)
 void MIN_MAX(Tensor* dataset)
 {
     int i, j;
-    double epsilon = 0.001;
+    DTYPE epsilon = 0.001;
 
     //按列处理，标签纸不归一化
     for(i = 0; i < dataset->n ; i++)
     {   
         //先找出最大最小值
-        double min, max;
+        DTYPE min, max;
         for(j = 0; j < dataset->m; j++)
         {
             if(j == 0)
@@ -52,7 +52,7 @@ void MIN_MAX(Tensor* dataset)
         //对整列进行归一化
         for(j = 0; j < dataset->m; j++)
         {
-            double temp = (value_of(dataset, j, i, 0) - min) / (max - min + epsilon);
+            DTYPE temp = (value_of(dataset, j, i, 0) - min) / (max - min + epsilon);
             give_value(dataset, j, i, 0, temp);
         }
     }

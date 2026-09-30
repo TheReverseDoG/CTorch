@@ -115,12 +115,12 @@ void network_free(network* model)
     free(model);
 }
 
-double* network_forward(network* model, Tensor* input)
+DTYPE* network_forward(network* model, Tensor* input)
 {
     int i;
     int n = model->tail->unit->l;   //记录最后一层单元数
 
-    double* ret = malloc(n * sizeof(double));   //于损失函数中被free
+    DTYPE* ret = malloc(n * sizeof(DTYPE));   //于损失函数中被free
     module* p = model->head->next;
 
     //释放上一次输入的内存
@@ -142,7 +142,7 @@ double* network_forward(network* model, Tensor* input)
     return ret;
 }
 
-void network_backward(network* model, double* loss)
+void network_backward(network* model, DTYPE* loss)
 {
     int i;
     int n = model->tail->unit->l;
@@ -193,7 +193,7 @@ void network_load(const char* file_name, network* model)
         if(p->parameter)
         {
             for(i = 0; i < p->grad->m * p->grad->n * p->grad->l; i++)
-                fscanf(f, "%la", p->parameter->data + i);      //必须使用 %la：%a 在 scanf 中要求 float*，会只写入 double 的低 4 字节
+                fscanf(f, "%la", p->parameter->data + i);      
         }
         p = p->next;
     }

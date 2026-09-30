@@ -36,16 +36,18 @@ void structure(network* x){
     层构造函数2(x, shape_arg); 
     ... 
     层构造函数n(x, shape_arg);
-}*/    
+}*/
+
+//参数所用数据类型
 typedef void (*Structure)(network*);
 
 //损失函数类型
-typedef double* (*Loss_fn)(double*, double*, int);                        
+typedef DTYPE* (*Loss_fn)(DTYPE*, DTYPE*, int);      
 
 void network_free(network* model);                                  //释放网络内存空间
-network* network_create(Structure structure);                       //创建一个网络，传入一个函数指针作为参数，其结构由其所指向的structure函数确定
-double* network_forward(network* model, Tensor* input);             //网络前向传播，传入一个使用的网络，和作为网络输入的张量，创建并返回一个一维数组作为神经网络的输出，该返回数组的内存空间将在传入损失函数后被回收
-void network_backward(network* model, double* loss);                //网络反向传播，传入一个使用的网络，和记录 损失 对所有输出单元的偏导的一维数组
+network* network_create(Structure structure);                       //创建一个网络，传入一个函数指针作为参数，其结构由其所指向的structure函数确定 
+DTYPE* network_forward(network* model, Tensor* input);             //网络前向传播，传入一个使用的网络，和作为网络输入的张量，创建并返回一个一维数组作为神经网络的输出，该返回数组的内存空间将在传入损失函数后被回收
+void network_backward(network* model, DTYPE* loss);                //网络反向传播，传入一个使用的网络，和记录 损失 对所有输出单元的偏导的一维数组
 void network_print(network* model);                                 //输出全部网络参数
 void network_summary(network* model);                               //简要输出网络结构
 
